@@ -1,0 +1,19 @@
+{
+  "id": "demo",
+  "name": "Pizzería Don Leo",
+  "phoneNumberId": "000000000000000",
+  "tokenEnv": "TOKEN_DEMO",
+  "ownerPhone": "5491100000000",
+  "currency": "$",
+  "delivery": { "enabled": true, "fee": 1500, "minOrder": 5000 },
+  "pickup": true,
+  "payments": ["Efectivo", "Transferencia", "Mercado Pago"],
+  "products": [
+    { "id": "muzza", "name": "Pizza Muzzarella", "price": 9000, "category": "Pizzas", "description": "Salsa, muzzarella y aceitunas" },
+    { "id": "napo", "name": "Pizza Napolitana", "price": 10500, "category": "Pizzas", "description": "Muzzarella, tomate y ajo" },
+    { "id": "fuga", "name": "Fugazzeta", "price": 11000, "category": "Pizzas", "description": "Cebolla y muzzarella" },
+    { "id": "emp", "name": "Empanada de carne", "price": 1800, "category": "Empanadas" },
+    { "id": "empj", "name": "Empanada de jamón y queso", "price": 1800, "category": "Empanadas" },
+    { "id": "coca", "name": "Gaseosa 1.5L", "price": 3200, "category": "Bebidas" }
+  ]
+}

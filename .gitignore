@@ -1,0 +1,23 @@
+# Dependencias y compilados
+node_modules/
+dist/
+
+# Secretos y configuración local
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# Bases de datos
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# Respaldos locales de los agentes (no se versionan)
+respaldo/
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini

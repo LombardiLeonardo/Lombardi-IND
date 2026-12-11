@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Monograma LL: L gris y L dorada invertida -->
+  <rect width="64" height="64" rx="12" fill="#0f0f0f"/>
+  <path d="M15 10v38h25v-4H19V10z" fill="#c4c7cc"/>
+  <path d="M22 16v4h21v34h4V16z" fill="#b8975a"/>
+</svg>

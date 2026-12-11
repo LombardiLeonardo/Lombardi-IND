@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PedidoListo · Pedidos por WhatsApp para tu local</title>
+  <meta name="description" content="Un bot que toma los pedidos de tu pizzería o rotisería por WhatsApp, calcula el total y te avisa. Vos manejás la carta y los horarios desde el celular.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#f8f8f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0f0f" media="(prefers-color-scheme: dark)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="styles.css?v=5">
+  <script src="tema.js?v=1"></script>
+</head>
+<body>
+<!--
+  BORRADOR v3 (2026-12-10). Sitio en varias páginas con el mismo menú arriba:
+  index (inicio), desarrollo, pedidos-whatsapp (bot), automatizaciones, costos y sobre-mi.
+  Si cambiás el menú o el pie, cambialo en las seis páginas.
+  Marca: LOMBARDI (monograma LL). Colores y tipografías en styles.css, con tema claro y oscuro.
+  Lo marcado con class="supuesto" está pendiente de confirmar (precios, plazos).
+-->
+
+  <div class="aviso-borrador">Borrador: lo resaltado en amarillo está pendiente de confirmar.</div>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="marca" href="index.html" aria-label="Lombardi, ir al inicio">
+        <svg class="monograma" viewBox="0 0 64 64" aria-hidden="true"><path class="l1" d="M15 10v38h25v-4H19V10z"/><path class="l2" d="M22 16v4h21v34h4V16z"/></svg>
+        <span class="marca-texto">Lombardi</span>
+      </a>
+      <div class="top-acciones">
+        <button class="tema-btn" type="button" aria-label="Cambiar tema" title="Cambiar tema">
+          <svg class="ico-luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="ico-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <a class="btn btn-chico" href="https://wa.me/5491135063007?text=Hola%2C%20quiero%20hacer%20una%20consulta">Escribime</a>
+      </div>
+    </div>
+    <nav class="pestanas" aria-label="Páginas del sitio">
+      <div class="wrap pestanas-inner">
+        <a href="index.html">Inicio</a>
+        <a href="desarrollo.html">Desarrollo de software</a>
+        <a href="pedidos-whatsapp.html" aria-current="page">Bot de WhatsApp</a>
+        <a href="automatizaciones.html">Automatizaciones</a>
+        <a href="costos.html">Costos</a>
+        <a href="sobre-mi.html">Sobre mí</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="etiqueta"><span class="supuesto">PedidoListo</span> · Para pizzerías, rotiserías y locales de comida</p>
+          <h1>Tus clientes piden por WhatsApp. El bot arma el pedido y vos cocinás.</h1>
+          <p class="bajada">Un asistente que atiende el WhatsApp de tu local: muestra la carta, toma el pedido, calcula el total con envío y te avisa cuando está listo para preparar. Sin apps nuevas para tus clientes.</p>
+          <div class="acciones">
+            <a class="btn" href="https://wa.me/5491135063007?text=Hola%2C%20quiero%20ver%20una%20demo%20del%20bot%20de%20pedidos">Pedí una demo por WhatsApp</a>
+            <a class="link" href="#paquetes">Ver paquetes</a>
+          </div>
+        </div>
+
+        <div class="chat" role="group" aria-label="Ejemplo de conversación con el bot">
+          <p class="chat-titulo">Ejemplo de conversación</p>
+          <div class="msg cliente">Hola! quiero pedir</div>
+          <div class="msg bot">¡Hola! Bienvenido a <b>Pizzería Don Leo</b> 👋<br>1. Pizza Muzzarella $9.000<br>2. Pizza Napolitana $10.500<br>3. Fugazzeta $11.000<br>Respondé con el número del producto.</div>
+          <div class="msg cliente">1</div>
+          <div class="msg bot">¿Cuántas unidades de <b>Pizza Muzzarella</b> querés?</div>
+          <div class="msg cliente">2</div>
+          <div class="msg bot">✅ Agregué 2 x Pizza Muzzarella.<br>Subtotal: $18.000<br>Elegí otro número o escribí <b>listo</b>.</div>
+          <div class="msg cliente">listo</div>
+          <div class="msg bot">¿Cómo lo querés?<br>1. Envío a domicilio (+$1.500)<br>2. Retiro en el local</div>
+          <p class="chat-nota">Local y precios de ejemplo.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloque" id="como-funciona">
+      <div class="wrap">
+        <h2>Cómo funciona</h2>
+        <ol class="pasos">
+          <li>
+            <span class="num">1</span>
+            <h3>El cliente escribe</h3>
+            <p>Le escribe al WhatsApp del local, como siempre. El bot le contesta al toque con la carta, los horarios y las formas de pago.</p>
+          </li>
+          <li>
+            <span class="num">2</span>
+            <h3>El bot arma el pedido</h3>
+            <p>Anota lo que pide, suma el envío, controla el pedido mínimo y le confirma el total. Si algo está agotado o el local está cerrado, se lo dice.</p>
+          </li>
+          <li>
+            <span class="num">3</span>
+            <h3>Vos recibís el pedido listo</h3>
+            <p>Te llega el pedido completo con dirección y forma de pago. Lo ves desde el celular y te ponés a cocinar.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="bloque alt">
+      <div class="wrap">
+        <h2>Lo que ganás</h2>
+        <ul class="beneficios">
+          <li><h3>No perdés pedidos</h3><p>El bot contesta aunque estés con el horno a full o atendiendo el mostrador.</p></li>
+          <li><h3>Menos errores</h3><p>Precios y totales los calcula el bot. Se terminan las cuentas mal hechas y los "¿cuánto era?".</p></li>
+          <li><h3>Menos tiempo en el chat</h3><p>Las preguntas de siempre (horarios, envío, cómo pagar) se responden solas.</p></li>
+          <li><h3>Vos tenés el control</h3><p>Cambiás precios, marcás algo como agotado o ajustás horarios desde el celular, sin llamar a nadie.</p></li>
+          <li><h3>Tus clientes no instalan nada</h3><p>Siguen usando WhatsApp, que ya conocen. Nada de apps ni páginas nuevas.</p></li>
+          <li><h3>Atención directa</h3><p>Lo instalo y lo configuro yo con tu carta. Si necesitás algo, me escribís.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="bloque" id="paquetes">
+      <div class="wrap">
+        <h2>Paquetes</h2>
+        <p class="bajada">Un pago de instalación y un abono mensual. Precios en pesos.</p>
+        <div class="paquetes">
+          <article class="paquete">
+            <h3>Básico</h3>
+            <p class="para">Para empezar a recibir pedidos ordenados.</p>
+            <p class="precio"><span class="supuesto">$ 60.000</span> <small>instalación</small></p>
+            <p class="precio"><span class="supuesto">$ 15.000</span> <small>por mes</small></p>
+            <ul>
+              <li>Bot de pedidos con tu carta</li>
+              <li>Cálculo de total, envío y pedido mínimo</li>
+              <li>Respuestas a preguntas frecuentes</li>
+              <li>Horarios de atención</li>
+              <li>Cada pedido nuevo te llega a tu WhatsApp</li>
+              <li>Cambios de carta y precios por WhatsApp conmigo</li>
+            </ul>
+            <a class="btn btn-borde" href="https://wa.me/5491135063007?text=Hola%2C%20me%20interesa%20el%20paquete%20B%C3%A1sico">Quiero el Básico</a>
+          </article>
+
+          <article class="paquete destacado">
+            <p class="cinta">Recomendado</p>
+            <h3>Completo</h3>
+            <p class="para">Para manejar todo vos desde el celular.</p>
+            <p class="precio"><span class="supuesto">$ 100.000</span> <small>instalación</small></p>
+            <p class="precio"><span class="supuesto">$ 25.000</span> <small>por mes</small></p>
+            <ul>
+              <li>Todo lo del Básico</li>
+              <li>Panel web para ver los pedidos en vivo</li>
+              <li>Editás carta, precios y horarios cuando quieras</li>
+              <li>Marcás productos agotados en un toque</li>
+              <li>Aviso con sonido cuando entra un pedido</li>
+              <li>El cliente recibe un WhatsApp cuando su pedido está en preparación y cuando está listo</li>
+            </ul>
+            <a class="btn" href="https://wa.me/5491135063007?text=Hola%2C%20me%20interesa%20el%20paquete%20Completo">Quiero el Completo</a>
+          </article>
+        </div>
+        <p class="letra-chica">El servicio usa la API oficial de WhatsApp. Meta puede cobrar aparte algunos mensajes; te lo explico antes de arrancar. Instalación en <span class="supuesto">hasta 7 días</span> desde que me pasás la carta.</p>
+      </div>
+    </section>
+
+    <section class="bloque alt">
+      <div class="wrap">
+        <h2>Preguntas frecuentes</h2>
+        <details>
+          <summary>¿Necesito otro número de WhatsApp?</summary>
+          <p>Se usa un número dedicado al local. Lo vemos juntos en la primera charla según cómo trabajás hoy.</p>
+        </details>
+        <details>
+          <summary>¿Puedo hablar yo con un cliente si hace falta?</summary>
+          <p>Sí. El bot se encarga de los pedidos, pero vos seguís pudiendo responder lo que haga falta.</p>
+        </details>
+        <details>
+          <summary>¿Qué pasa si cambio precios o se me termina algo?</summary>
+          <p>En el paquete Completo lo cambiás vos desde el panel. En el Básico me escribís y lo actualizo.</p>
+        </details>
+        <details>
+          <summary>¿Tengo que firmar un contrato largo?</summary>
+          <p>No. Es un abono mes a mes y lo das de baja cuando quieras.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="cierre">
+      <div class="wrap">
+        <h2>¿Lo querés ver andando?</h2>
+        <p>Escribime y te muestro una demo con una carta de ejemplo en 5 minutos.</p>
+        <a class="btn btn-grande" href="https://wa.me/5491135063007?text=Hola%2C%20quiero%20ver%20una%20demo%20del%20bot%20de%20pedidos">Hablemos por WhatsApp</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="wrap">
+      <nav class="pie-links" aria-label="Páginas del sitio">
+        <a href="index.html">Inicio</a>
+        <a href="desarrollo.html">Desarrollo de software</a>
+        <a href="pedidos-whatsapp.html">Bot de WhatsApp</a>
+        <a href="automatizaciones.html">Automatizaciones</a>
+        <a href="costos.html">Costos</a>
+        <a href="sobre-mi.html">Sobre mí</a>
+      </nav>
+      <p class="pie-marca">Lombardi</p>
+      <p>Leonardo Lombardi · Software, automatización y web · Argentina · WhatsApp +54 9 11 3506-3007</p>
+    </div>
+  </footer>
+
+  <a class="flotante" href="https://wa.me/5491135063007?text=Hola%2C%20quiero%20hacer%20una%20consulta" aria-label="Escribir por WhatsApp">
+    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.5-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.7c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.5 1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.6.7.6-.1 1.9-.8 2.1-1.5s.3-1.3.2-1.5l-.6-.4z"/></svg>
+  </a>
+  <script>
+    // En el celular, deja visible la pestaña de la página actual
+    var actual = document.querySelector('.pestanas [aria-current="page"]');
+    if (actual) actual.parentNode.scrollLeft = actual.offsetLeft - 16;
+  </script>
+</body>
+</html>
